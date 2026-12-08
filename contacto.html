@@ -61,7 +61,7 @@
     </head>
     <body>
         <!-- Navbar -->
-         <nav class="Navbar navbar navbar-expand-lg navbar-dark fixed-top">
+        <nav class="Navbar navbar navbar-expand-lg navbar-dark fixed-top">
             <div class="container">
                 <a class="navbar-brand" href="index.html">
                     <img src="imagenes/logoblanco.png" alt="Logo de FFLD de Guatemala">
@@ -85,7 +85,7 @@
                                     <a class="dropdown-item" href="negocio.html">Crédito para Negocio</a>
                                 </li>
                                 <!-- <li><a class="dropdown-item" href="personales.html">Crédito Para Gastos Personales</a></li> -->
-                                 <li><a class="dropdown-item" href="agricola.htm">Credito Agricola</a></li>
+                                <li><a class="dropdown-item" href="agricola.htm">Credito Agricola</a></li>
                                 <!--<li><a class="dropdown-item" href="vivienda.html">Crédito para Vivienda</a></li>-->
                                 <li><a class="dropdown-item" href="verde.html">Crédito Verde</a></li>
                                 <li><a class="dropdown-item" href="temporada.html">Crédito de Temporada</a></li>
@@ -98,6 +98,9 @@
                         <li class="nav-item">
                             <a class="nav-link" href="cotizador.html">Cotizador</a>
                         </li>
+                        <!-- <li class="nav-item">
+                            <a class="nav-link" href="Empleos.html">Empleos</a>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link" href="sucursales.html">Sucursales</a>
                         </li>
@@ -107,7 +110,7 @@
                     </ul>
                 </div>
             </div>
-         </nav>
+        </nav>
 
         <!-- Cabecera -->
         <header class="py-5 text-white" style="background-color: var(--primary-blue); border: none; margin-top: 0 !important;">
@@ -132,24 +135,33 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
 
-                            <form id="contactForm" action="https://formspree.io/f/tu-codigo" method="POST">
+                            <div id="errorAlerta" class="alert alert-danger alert-dismissible fade show" role="alert" style="display: none;">
+                                <i class="fas fa-exclamation-triangle me-2"></i> <span id="errorTexto">No se pudo enviar el mensaje. Intenta nuevamente.</span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+
+                            <!-- Reemplaza TU_CODIGO_REAL con el ID de tu formulario en Formspree -->
+                            <form id="contactForm" action="https://formspree.io/f/TU_CODIGO_REAL" method="POST">
+                                <!-- Asunto del correo que llegará a la institución -->
+                                <input type="hidden" name="_subject" value="Nueva consulta desde el sitio web - FFDL Guatemala">
+
                                 <div class="mb-4">
-                                    <label class="form-label fw-bold" style="font-size: 1.05rem;">Nombre Completo:</label>
+                                    <label for="nombre" class="form-label fw-bold" style="font-size: 1.05rem;">Nombre Completo:</label>
                                     <input type="text" id="nombre" name="nombre" class="form-control form-control-lg" placeholder="Ej. Carlos Mendoza" required>
                                 </div>
                                 <div class="mb-4">
-                                    <label class="form-label fw-bold" style="font-size: 1.05rem;">Teléfono / WhatsApp:</label>
+                                    <label for="telefono" class="form-label fw-bold" style="font-size: 1.05rem;">Teléfono / WhatsApp:</label>
                                     <input type="tel" id="telefono" name="telefono" class="form-control form-control-lg" placeholder="Ej. 5555-1234" required>
                                 </div>
                                 <div class="mb-4">
-                                    <label class="form-label fw-bold" style="font-size: 1.05rem;">Correo Electrónico:</label>
+                                    <label for="email" class="form-label fw-bold" style="font-size: 1.05rem;">Correo Electrónico:</label>
                                     <input type="email" id="email" name="email" class="form-control form-control-lg" placeholder="correo@ejemplo.com" required>
                                 </div>
                                 <div class="mb-4">
-                                    <label class="form-label fw-bold" style="font-size: 1.05rem;">Mensaje o Consulta:</label>
+                                    <label for="mensaje" class="form-label fw-bold" style="font-size: 1.05rem;">Mensaje o Consulta:</label>
                                     <textarea id="mensaje" name="mensaje" class="form-control" rows="5" placeholder="Escribe aquí tu consulta sobre créditos, garantías o sucursales..." required style="font-size: 1.05rem;"></textarea>
                                 </div>
-                                <button type="submit" class="btn btn-accent-yellow w-100 py-3 fw-bold shadow-sm" style="font-size: 1.15rem;">Enviar Mensaje</button>
+                                <button type="submit" id="btnEnviar" class="btn btn-accent-yellow w-100 py-3 fw-bold shadow-sm" style="font-size: 1.15rem;">Enviar Mensaje</button>
                             </form>
                         </div>
                     </div>
@@ -203,7 +215,7 @@
                         <h5 class="footer-title mb-3">Sucursales</h5>
                         <ul class="footer-contact list-unstyled">
                             <li><i class="fas fa-map-marker-alt me-2"></i> Sucursal Chimaltenango: RN14 Casa No. 63 Zona 5, Chimaltenango</li>
-                            <li><i class="fas fa-map-marker-alt me-2"></i> Sucursal Mazatenango: 4 Av. 1-05 Zona 1, Mazatenango</li> 
+                            <li><i class="fas fa-map-marker-alt me-2"></i> Sucursal Mazatenango: 4 Av. 1-05 Zona 1, Mazatenango</li>
                             <li><i class="fas fa-map-marker-alt me-2"></i> Sucursal Quetzaltenango: 14 Calle "C" 19-64 zona 3, entrada a Condominio el Triángulo</li>
                         </ul>
                     </div>
@@ -225,12 +237,52 @@
         </footer>
 
         <script>
-            document.getElementById('contactForm').addEventListener('submit', function(e) {
-                const formAction = this.getAttribute('action');
-                if (formAction.includes('tu-codigo')) {
-                    e.preventDefault();
-                    document.getElementById('mensajeAlerta').style.display = 'block';
-                    this.reset();
+            document.getElementById('contactForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const form = this;
+                const btnEnviar = document.getElementById('btnEnviar');
+                const mensajeAlerta = document.getElementById('mensajeAlerta');
+                const errorAlerta = document.getElementById('errorAlerta');
+                const errorTexto = document.getElementById('errorTexto');
+
+                mensajeAlerta.style.display = 'none';
+                errorAlerta.style.display = 'none';
+
+                if (form.action.includes('TU_CODIGO_REAL')) {
+                    errorTexto.textContent = 'Configura primero tu código real de Formspree en el atributo action del formulario.';
+                    errorAlerta.style.display = 'block';
+                    return;
+                }
+
+                btnEnviar.disabled = true;
+                btnEnviar.textContent = 'Enviando...';
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: new FormData(form),
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        mensajeAlerta.style.display = 'block';
+                        form.reset();
+                    } else {
+                        const data = await response.json().catch(() => null);
+                        errorTexto.textContent = (data && data.error)
+                            ? data.error
+                            : 'No se pudo enviar el mensaje. Verifica tu configuración de Formspree.';
+                        errorAlerta.style.display = 'block';
+                    }
+                } catch (error) {
+                    errorTexto.textContent = 'Error de conexión al intentar enviar el mensaje.';
+                    errorAlerta.style.display = 'block';
+                } finally {
+                    btnEnviar.disabled = false;
+                    btnEnviar.textContent = 'Enviar Mensaje';
                 }
             });
         </script>
